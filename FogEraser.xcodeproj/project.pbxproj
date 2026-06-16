@@ -10,9 +10,23 @@
 		7C508DFC2FE1900F00D4D75F /* FogEraser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FogEraser.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		7C508E1B2FE190D000D4D75F /* Exceptions for "FogEraser" folder in "FogEraser" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/UserProgress.swift,
+				Services/Processing/FogProcessor.swift,
+			);
+			target = 7C508DFB2FE1900F00D4D75F /* FogEraser */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		7C508DFE2FE1900F00D4D75F /* FogEraser */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				7C508E1B2FE190D000D4D75F /* Exceptions for "FogEraser" folder in "FogEraser" target */,
+			);
 			path = FogEraser;
 			sourceTree = "<group>";
 		};
@@ -251,7 +265,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"FogEraser/Preview Content\"";
 				DEVELOPMENT_TEAM = FP2M4U8R98;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -280,7 +293,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"FogEraser/Preview Content\"";
 				DEVELOPMENT_TEAM = FP2M4U8R98;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
