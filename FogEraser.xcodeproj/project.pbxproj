@@ -14,6 +14,7 @@
 		7C508E1B2FE190D000D4D75F /* Exceptions for "FogEraser" folder in "FogEraser" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Application/Info.plist,
 				Models/UserProgress.swift,
 				Services/Processing/FogProcessor.swift,
 			);
@@ -268,6 +269,9 @@
 				DEVELOPMENT_TEAM = FP2M4U8R98;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FogEraser/Application/Info.plist;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "The app requires constant access to your location so you can explore new areas and open the map, even when your phone is locked or in your pocket.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "The app needs access to your location to remove the fog of war on the map while you explore the world.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -296,6 +300,9 @@
 				DEVELOPMENT_TEAM = FP2M4U8R98;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FogEraser/Application/Info.plist;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "The app requires constant access to your location so you can explore new areas and open the map, even when your phone is locked or in your pocket.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "The app needs access to your location to remove the fog of war on the map while you explore the world.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
