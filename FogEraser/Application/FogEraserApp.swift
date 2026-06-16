@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct FogEraserApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabBarView()
+                .modelContainer(for: TileEntity.self)
         }
     }
 }

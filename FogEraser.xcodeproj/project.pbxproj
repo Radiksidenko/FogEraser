@@ -16,7 +16,6 @@
 			membershipExceptions = (
 				Application/Info.plist,
 				Models/UserProgress.swift,
-				Services/Processing/FogProcessor.swift,
 			);
 			target = 7C508DFB2FE1900F00D4D75F /* FogEraser */;
 		};

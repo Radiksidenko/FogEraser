@@ -20,6 +20,11 @@ final class LocationManager: NSObject {
     
     let locationPublisher = PassthroughSubject<CLLocation, Never>()
     
+    var currentSpeedKMH: Double = 0.0
+    var totalDistanceMeters: Double = 0.0
+    
+    private var previousLocation: CLLocation?
+    
     override init() {
         super.init()
         locationManager.delegate = self
@@ -47,6 +52,10 @@ final class LocationManager: NSObject {
             return
         }
         
+        totalDistanceMeters = 0.0
+        currentSpeedKMH = 0.0
+        previousLocation = nil
+        
         locationManager.startUpdatingLocation()
         isTracking = true
         print("🛰 Tracking has been launched")
@@ -55,6 +64,7 @@ final class LocationManager: NSObject {
     func stopTracking() {
         locationManager.stopUpdatingLocation()
         isTracking = false
+        previousLocation = nil
         print("🛑 Tracking stopped")
     }
 }
@@ -77,13 +87,25 @@ extension LocationManager: CLLocationManagerDelegate {
         guard let rawLocation = locations.last else { return }
         
         guard rawLocation.horizontalAccuracy >= 0 else { return }
-        
         let locationAge = min(-rawLocation.timestamp.timeIntervalSinceNow, 0)
         guard locationAge < 5.0 else { return }
-        
         guard rawLocation.horizontalAccuracy <= 25.0 else { return }
         
         DispatchQueue.main.async {
+            let speed = rawLocation.speed
+            self.currentSpeedKMH = speed > 0 ? (speed * 3.6) : 0.0
+            
+            if self.isTracking {
+                if let previous = self.previousLocation {
+                    let deltaDistance = rawLocation.distance(from: previous)
+                    
+                    if deltaDistance > 1.0 {
+                        self.totalDistanceMeters += deltaDistance
+                    }
+                }
+                self.previousLocation = rawLocation
+            }
+            
             self.lastLocation = rawLocation
             self.locationPublisher.send(rawLocation)
         }
