@@ -13,8 +13,16 @@ final class TileEntity {
     @Attribute(.unique) var id: String
     var discoveredAt: Date
     
-    init(id: String, discoveredAt: Date = Date()) {
+    private var isSyncedOptional: Bool?
+    
+    var isSynced: Bool {
+        get { isSyncedOptional ?? false }
+        set { isSyncedOptional = newValue }
+    }
+    
+    init(id: String, discoveredAt: Date = Date(), isSynced: Bool = false) {
         self.id = id
         self.discoveredAt = discoveredAt
+        self.isSyncedOptional = isSynced
     }
 }

@@ -13,7 +13,7 @@ struct FogEraserApp: App {
     var body: some Scene {
         WindowGroup {
             MainTabBarView()
-                .modelContainer(for: TileEntity.self)
+                .modelContainer(for: [TileEntity.self, ExplorationSession.self])
         }
     }
 }

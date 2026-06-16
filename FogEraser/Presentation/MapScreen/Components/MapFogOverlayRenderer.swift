@@ -31,7 +31,7 @@ final class MapFogOverlayRenderer: MKOverlayRenderer {
                                         colors: colors,
                                         locations: locations) else { return }
         
-        let tileIDs = fogProcessor.discoveredTileIDs
+        let tileIDs = fogProcessor.getTilesSnapshot()
         
         for tileID in tileIDs {
             guard let centerCoordinate = fogProcessor.tileCenter(for: tileID) else { continue }

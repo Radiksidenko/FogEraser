@@ -11,10 +11,9 @@ import SwiftData
 struct MainTabBarView: View {
     @State private var locationManager = LocationManager()
     @State private var fogProcessor: FogProcessor
-    
     @Environment(\.modelContext) private var modelContext
     
-    @State private var shouldCenterCamera = false
+    @State private var mapViewModel: MapViewModel?
     
     init() {
         let manager = LocationManager()
@@ -23,35 +22,42 @@ struct MainTabBarView: View {
     }
     
     var body: some View {
-//        TabView {
-            ExplorationMapView(viewModel: MapViewModel(locationManager: locationManager, fogProcessor: fogProcessor))
-                .tabItem {
-                    Label("Map", systemImage: "map.fill")
+        TabView {
+            Group {
+                if let viewModel = mapViewModel {
+                    ExplorationMapView(viewModel: viewModel)
+                } else {
+                    ProgressView("Loading...")
                 }
+            }
+            .tabItem {
+                Label("Map", systemImage: "map.fill")
+            }
             
-//            VStack(spacing: 12) {
-//                Text("Your Progress")
-//                    .font(.title).bold()
-//                Text("Open map sectors: \(fogProcessor.discoveredTileIDs.count)")
-//                    .font(.headline)
-//                    .foregroundColor(.secondary)
-//            }
-//            .tabItem {
-//                Label("Profile", systemImage: "person.fill")
-//            }
-//            
-//            Text("Settings Screen")
-//                .tabItem {
-//                    Label("Settings", systemImage: "gearshape.fill")
-//                }
-//        }
+            Group {
+                if let storageImplementation = mapViewModel?.storage {
+                    ProfileView(
+                        storage: storageImplementation,
+                        totalTilesDiscovered: fogProcessor.discoveredTileIDs.count
+                    )
+                } else {
+                    ProgressView()
+                }
+            }
+            .tabItem {
+                Label("Profile", systemImage: "person.fill")
+            }
+        }
         .onAppear {
-            fogProcessor.configureStorage(with: modelContext)
+            let storageImplementation = SwiftDataStorage(modelContext: modelContext)
+            fogProcessor.setStorage(storageImplementation)
+            if mapViewModel == nil {
+                mapViewModel = MapViewModel(
+                    locationManager: locationManager,
+                    fogProcessor: fogProcessor,
+                    storage: storageImplementation
+                )
+            }
         }
     }
 }
-
-//#Preview {
-//    MainTabBarView()
-//        .modelContainer(for: TileEntity.self, inMemory: true)
-//}
