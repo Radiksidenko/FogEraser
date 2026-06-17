@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Xcode" xmlns="http://www.topografix.com/GPX/1/1">
+    
+    <wpt lat="37.806120" lon="-122.437400">
+        <time>2026-06-17T09:00:00Z</time>
+        <name>Start: Marina Green</name>
+    </wpt>
+    
+    <wpt lat="37.806310" lon="-122.440120">
+        <time>2026-06-17T09:00:20Z</time>
+    </wpt>
+    
+    <wpt lat="37.806450" lon="-122.442310">
+        <time>2026-06-17T09:00:38Z</time>
+    </wpt>
+    
+    <wpt lat="37.807480" lon="-122.444200">
+        <time>2026-06-17T09:01:00Z</time>
+    </wpt>
+    
+    <wpt lat="37.806950" lon="-122.445730">
+        <time>2026-06-17T09:01:15Z</time>
+    </wpt>
+    
+    <wpt lat="37.806210" lon="-122.447550">
+        <time>2026-06-17T09:01:32Z</time>
+    </wpt>
+    
+    <wpt lat="37.805720" lon="-122.449700">
+        <time>2026-06-17T09:01:50Z</time>
+    </wpt>
+    
+    <wpt lat="37.805210" lon="-122.451950">
+        <time>2026-06-17T09:02:10Z</time>
+    </wpt>
+    
+    <wpt lat="37.804750" lon="-122.454200">
+        <time>2026-06-17T09:02:30Z</time>
+        <name>Finish: Crissy Marsh</name>
+    </wpt>
+
+</gpx>

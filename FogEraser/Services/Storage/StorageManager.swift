@@ -19,4 +19,9 @@ protocol StorageManager {
     func updateCurrentSession(points: [CLLocationCoordinate2D], distance: Double)
     func finishCurrentSession()
     func fetchAllSessions() -> [ExplorationSession]
+    
+    func fetchAllSessionsRaw() -> [ExplorationSession]
+    func importBackup(tileIDs: [String], sessions: [BackupData.BackupSession]) throws
+    func mergeBackupData(tileIDs: [String], sessions: [BackupData.BackupSession]) throws -> (newTilesCount: Int, newSessionsCount: Int)
+    func deleteSession(id: UUID, deleteAssociatedTiles: Bool)
 }

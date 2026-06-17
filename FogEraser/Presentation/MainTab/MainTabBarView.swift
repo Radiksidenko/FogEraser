@@ -47,6 +47,17 @@ struct MainTabBarView: View {
             .tabItem {
                 Label("Profile", systemImage: "person.fill")
             }
+            
+            Group {
+                if let storageImplementation = mapViewModel?.storage {
+                    SettingsView(storage: storageImplementation, fogProcessor: fogProcessor)
+                } else {
+                    ProgressView()
+                }
+            }
+            .tabItem {
+                Label("Settings", systemImage: "gearshape.fill")
+            }
         }
         .onAppear {
             let storageImplementation = SwiftDataStorage(modelContext: modelContext)

@@ -20,6 +20,8 @@ struct RouteMiniMapView: UIViewRepresentable {
         mapView.delegate = context.coordinator
         mapView.isUserInteractionEnabled = false
         mapView.showsUserLocation = false
+        
+        mapView.pointOfInterestFilter = MKPointOfInterestFilter.excludingAll
         return mapView
     }
     

@@ -36,7 +36,6 @@ struct ExplorationMapView: View {
                             .shadow(color: Color.black.opacity(0.2), radius: 4, x: 0, y: 2)
                     }
                     .padding(.trailing, 20)
-                    .opacity(viewModel.isTracking ? 1.0 : 0.0)
                 }
                 
                 ControlPanel(

@@ -21,6 +21,8 @@ struct InteractiveRouteMapView: UIViewRepresentable {
         mapView.isScrollEnabled = true
         mapView.isZoomEnabled = true
         mapView.showsUserLocation = false
+        
+        mapView.pointOfInterestFilter = MKPointOfInterestFilter.excludingAll
         return mapView
     }
     

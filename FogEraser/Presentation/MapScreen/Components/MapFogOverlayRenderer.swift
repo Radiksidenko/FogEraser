@@ -19,7 +19,7 @@ final class MapFogOverlayRenderer: MKOverlayRenderer {
     
     override func draw(_ mapRect: MKMapRect, zoomScale: MKZoomScale, in context: CGContext) {
         let rect = self.rect(for: mapRect)
-        context.setFillColor(UIColor.black.withAlphaComponent(0.83).cgColor) // MARK: Main Color
+        context.setFillColor(UIColor.black.withAlphaComponent(0.73).cgColor) // MARK: Main Color
         context.fill(rect)
         
         context.setBlendMode(.clear)
@@ -38,7 +38,7 @@ final class MapFogOverlayRenderer: MKOverlayRenderer {
             
             let mapPoint = MKMapPoint(centerCoordinate)
             
-            let radiusInMeters: Double = 400.0 // MARK: radius Main Color
+            let radiusInMeters: Double = 50.0 // MARK: radius Main Color
             
             let metersPerMapPoint = MKMetersPerMapPointAtLatitude(centerCoordinate.latitude)
             let radiusInMapPoints = radiusInMeters / metersPerMapPoint

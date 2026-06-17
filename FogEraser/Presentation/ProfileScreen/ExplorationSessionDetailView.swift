@@ -9,6 +9,11 @@ import SwiftUI
 
 struct ExplorationSessionDetailView: View {
     let session: ExplorationSession
+    let storage: StorageManager
+    var onDelete: () -> Void
+    
+    @Environment(\.dismiss) private var dismiss
+    @State private var showDeleteConfirmation = false
     
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -49,6 +54,33 @@ struct ExplorationSessionDetailView: View {
             .padding()
         }
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button(role: .destructive) {
+                    showDeleteConfirmation = true
+                } label: {
+                    Image(systemName: "trash")
+                        .foregroundColor(.red)
+                }
+            }
+        }
+        .confirmationDialog("Delete activity?", isPresented: $showDeleteConfirmation, titleVisibility: .visible) {
+            Button("Delete activity only") {
+                executeDelete(deleteTiles: false)
+            }
+            Button("Delete activity + zones", role: .destructive) {
+                executeDelete(deleteTiles: true)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Select the deletion mode. The \"Zones\" option will delete zones unlocked only during this walk. Zones unlocked during other activities will not be affected.")
+        }
+    }
+    
+    private func executeDelete(deleteTiles: Bool) {
+        storage.deleteSession(id: session.id, deleteAssociatedTiles: deleteTiles)
+        onDelete()
+        dismiss()
     }
     
     private func formatDate(_ date: Date) -> String {
